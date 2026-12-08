@@ -369,7 +369,7 @@ export function ReferralsSection({ user, role, prefillReferral, onClearPrefill }
               });
               setCreateOpen(true);
             }}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800"
+            className="nirmaan-btn-primary inline-flex items-center justify-center gap-1.5 px-4 py-2 text-sm"
           >
             <Plus className="h-4 w-4" />
             Create Referral
@@ -488,7 +488,7 @@ export function ReferralsSection({ user, role, prefillReferral, onClearPrefill }
                             onClick={() =>
                               setReviewAction({ referral: ref, nextStatus: 'enroll_target' })
                             }
-                            className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-2.5 py-1 text-xs font-semibold text-white hover:bg-slate-800"
+                            className="nirmaan-btn-primary inline-flex items-center gap-1 px-2.5 py-1 text-xs"
                           >
                             Enroll in Target
                           </button>
@@ -518,8 +518,8 @@ export function ReferralsSection({ user, role, prefillReferral, onClearPrefill }
 
       {/* Create Pending Referral Modal */}
       {createOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-900/50 p-4">
+          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-semibold text-slate-900">Create Program Referral</h3>
               <button
@@ -758,7 +758,7 @@ export function ReferralsSection({ user, role, prefillReferral, onClearPrefill }
                 <button
                   type="submit"
                   disabled={isSubmitting || liveEligibility?.status === 'ineligible'}
-                  className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="nirmaan-btn-primary inline-flex items-center gap-2 px-4 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
                   Submit Pending Referral
@@ -782,8 +782,8 @@ export function ReferralsSection({ user, role, prefillReferral, onClearPrefill }
         />
       ) : (
         reviewAction && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-            <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
+          <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-900/50 p-4">
+            <div className="max-h-[90vh] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
               <h3 className="text-base font-semibold text-slate-900">
                 Confirm Referral Status: {reviewAction.nextStatus.replace('_', ' ')}
               </h3>
@@ -819,7 +819,7 @@ export function ReferralsSection({ user, role, prefillReferral, onClearPrefill }
                   className={`rounded-lg px-4 py-2 text-sm font-semibold text-white disabled:opacity-60 ${
                     reviewAction.nextStatus === 'rejected'
                       ? 'bg-rose-600 hover:bg-rose-700'
-                      : 'bg-slate-900 hover:bg-slate-800'
+                      : 'nirmaan-btn-primary'
                   }`}
                 >
                   {actionBusy ? 'Saving...' : 'Confirm'}

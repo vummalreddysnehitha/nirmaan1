@@ -201,7 +201,7 @@ export function FollowUpsSection({ role }) {
               }}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                 filter === tab.id
-                  ? 'bg-slate-900 text-white'
+                  ? 'nirmaan-gradient-bg text-white shadow-xs'
                   : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
               }`}
             >
@@ -227,7 +227,7 @@ export function FollowUpsSection({ role }) {
               });
               setCreateOpen(true);
             }}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800"
+            className="nirmaan-btn-primary inline-flex items-center justify-center gap-1.5 px-4 py-2 text-sm"
           >
             <Plus className="h-4 w-4" />
             Schedule Follow-up
@@ -329,8 +329,8 @@ export function FollowUpsSection({ role }) {
 
       {/* Create Follow-up Modal */}
       {createOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-          <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-900/50 p-4">
+          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-semibold text-slate-900">Schedule Follow-up</h3>
               <button
@@ -475,7 +475,7 @@ export function FollowUpsSection({ role }) {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
+                  className="nirmaan-btn-primary inline-flex items-center gap-2 px-4 py-2 text-sm disabled:opacity-60"
                 >
                   {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
                   Save follow-up
@@ -488,8 +488,8 @@ export function FollowUpsSection({ role }) {
 
       {/* Update Follow-up Modal */}
       {editingRow && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-          <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-900/50 p-4">
+          <div className="max-h-[90vh] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
             <div className="flex items-center justify-between">
               <h3 className="text-base font-semibold text-slate-900">
                 Update Follow-up — {editingRow.beneficiary?.full_name}
@@ -589,7 +589,7 @@ export function FollowUpsSection({ role }) {
                 <button
                   type="submit"
                   disabled={savingEdit}
-                  className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800"
+                  className="nirmaan-btn-primary inline-flex items-center gap-2 px-4 py-2 text-sm"
                 >
                   {savingEdit && <Loader2 className="h-4 w-4 animate-spin" />}
                   Save

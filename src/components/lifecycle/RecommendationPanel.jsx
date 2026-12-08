@@ -129,7 +129,7 @@ export function RecommendationPanel({
                       <button
                         type="button"
                         onClick={() => onStartReferral(rec)}
-                        className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
+                        className="nirmaan-btn-primary inline-flex items-center gap-1 px-3 py-1.5 text-xs"
                       >
                         {isConditional ? 'Review & Refer' : 'Refer'}
                         <ArrowRight className="h-3.5 w-3.5" />

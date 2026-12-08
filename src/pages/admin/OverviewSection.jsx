@@ -10,6 +10,7 @@ import {
   Users,
 } from 'lucide-react';
 import { AlertBanner } from '../../components/common/AlertBanner';
+import { DecorativeBackdrop } from '../../components/common/DecorativeBackdrop';
 import { RoleBadge } from '../../components/common/StatusBadge';
 import { fetchAdminOverviewMetrics } from '../../services/analyticsService';
 import { ROLE_METADATA } from '../../utils/rolePermissions';
@@ -96,28 +97,32 @@ export function OverviewSection({ profile, role, onNavigateSection }) {
   ];
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:flex-row sm:items-center">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-indigo-700">
-            Live Operational Overview
-          </p>
-          <h2 className="mt-1 text-xl font-semibold text-slate-900">
-            Welcome, {profile?.full_name}
-          </h2>
-          <p className="mt-1 text-sm text-slate-600">{ROLE_METADATA[role]?.description}</p>
-        </div>
-        <div className="flex items-center gap-3">
-          <RoleBadge role={role} />
-          <button
-            type="button"
-            onClick={loadMetrics}
-            disabled={loading}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
-          >
-            <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
-            Refresh
-          </button>
+    <div className="nirmaan-fade-in space-y-6">
+      <div className="nirmaan-card nirmaan-topo-soft nirmaan-card-accent relative overflow-hidden p-6">
+        <div className="nirmaan-gradient-bg absolute inset-x-0 top-0 z-10 h-1" />
+        <DecorativeBackdrop variant="banner" />
+        <div className="relative z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <div>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-100 bg-white/90 px-3 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-indigo-700 shadow-2xs">
+              Live Operational Overview
+            </span>
+            <h2 className="mt-2 text-xl font-bold tracking-tight text-slate-900">
+              Welcome, <span className="nirmaan-gradient-text">{profile?.full_name}</span>
+            </h2>
+            <p className="mt-1 text-sm text-slate-600">{ROLE_METADATA[role]?.description}</p>
+          </div>
+          <div className="flex items-center gap-3">
+            <RoleBadge role={role} />
+            <button
+              type="button"
+              onClick={loadMetrics}
+              disabled={loading}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white/95 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50"
+            >
+              <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
+              Refresh
+            </button>
+          </div>
         </div>
       </div>
 
@@ -127,7 +132,7 @@ export function OverviewSection({ profile, role, onNavigateSection }) {
         </AlertBanner>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="nirmaan-stagger grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {cards.map((card) => {
           const Icon = card.icon;
           return (
@@ -135,7 +140,7 @@ export function OverviewSection({ profile, role, onNavigateSection }) {
               key={card.label}
               type="button"
               onClick={() => onNavigateSection(card.section)}
-              className="rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-xs transition-colors hover:border-indigo-200 hover:bg-slate-50/40"
+              className="nirmaan-card nirmaan-card-interactive p-5 text-left"
             >
               <div className="flex items-center justify-between">
                 <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${card.tone}`}>

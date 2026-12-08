@@ -100,7 +100,7 @@ export function DashboardLayout({
     .join('');
 
   const renderNav = (onAfterClick) => (
-    <nav aria-label="Dashboard navigation" className="space-y-1 px-3 py-4">
+    <nav aria-label="Dashboard navigation" className="space-y-1.5 px-3 py-4">
       {navItems.map((item) => {
         const Icon = item.icon;
         const isActive = activeSection === item.id;
@@ -112,21 +112,27 @@ export function DashboardLayout({
               onSelectSection(item.id);
               onAfterClick?.();
             }}
-            className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm font-medium transition-colors ${
+            className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm font-medium transition-all ${
               isActive
-                ? 'bg-indigo-600/25 text-white ring-1 ring-indigo-400/30'
-                : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                ? 'nirmaan-gradient-bg text-white shadow-sm'
+                : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
             }`}
           >
-            <span className="flex items-center gap-3 min-w-0">
+            <span className="flex min-w-0 items-center gap-3">
               <Icon
-                className={`h-4 w-4 shrink-0 ${isActive ? 'text-teal-300' : 'text-slate-400'}`}
+                className={`h-4 w-4 shrink-0 ${isActive ? 'text-white' : 'text-slate-400'}`}
                 aria-hidden="true"
               />
               <span className="truncate">{item.label}</span>
             </span>
             {item.badge && (
-              <span className="ml-2 shrink-0 rounded-md bg-slate-800 px-1.5 py-0.5 text-[10px] font-medium text-slate-300">
+              <span
+                className={`ml-2 shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-medium ${
+                  isActive
+                    ? 'bg-white/20 text-white'
+                    : 'bg-slate-100 text-slate-600'
+                }`}
+              >
                 {item.badge}
               </span>
             )}
@@ -137,21 +143,22 @@ export function DashboardLayout({
   );
 
   return (
-    <div className="flex min-h-screen bg-slate-50">
-      {/* Desktop Sidebar */}
-      <aside className="hidden w-64 shrink-0 flex-col justify-between bg-slate-900 text-white lg:flex">
+    <div className="flex min-h-screen bg-slate-50/70">
+      {/* Desktop Sidebar — Clean Light Nirmaan Identity */}
+      <aside className="hidden w-64 shrink-0 flex-col justify-between border-r border-slate-200/80 bg-white text-slate-900 lg:flex">
         <div>
-          <div className="border-b border-slate-800 px-5 py-5">
-            <BrandLogo variant="light" showTagline />
+          <div className="nirmaan-gradient-bg h-1 w-full" />
+          <div className="border-b border-slate-100 px-5 py-4">
+            <BrandLogo showTagline />
           </div>
           {renderNav()}
         </div>
 
-        <div className="border-t border-slate-800 p-4">
-          <div className="rounded-xl bg-slate-800/60 p-3 text-xs text-slate-300">
-            <p className="font-semibold text-white">Auth Foundation v1.0</p>
-            <p className="mt-1 text-slate-400">
-              Role-scoped access active. Future lifecycle modules connect seamlessly.
+        <div className="border-t border-slate-100 p-4">
+          <div className="rounded-xl border border-indigo-100/80 bg-gradient-to-br from-sky-50/70 via-white to-violet-50/70 p-3.5 text-xs text-slate-600">
+            <p className="font-semibold text-slate-900">Nirmaan One Portal</p>
+            <p className="mt-1 text-[11px] leading-relaxed text-slate-500">
+              Role-governed access & PostgreSQL Row Level Security active.
             </p>
           </div>
         </div>
@@ -161,29 +168,30 @@ export function DashboardLayout({
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-40 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"
+            className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <aside className="relative z-50 flex w-72 max-w-[85vw] flex-col justify-between bg-slate-900 text-white shadow-xl">
+          <aside className="relative z-50 flex w-72 max-w-[85vw] flex-col justify-between bg-white text-slate-900 shadow-2xl">
             <div>
-              <div className="flex items-center justify-between border-b border-slate-800 px-5 py-4">
-                <BrandLogo variant="light" />
+              <div className="nirmaan-gradient-bg h-1 w-full" />
+              <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+                <BrandLogo />
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
                   aria-label="Close navigation menu"
-                  className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white"
+                  className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
               {renderNav(() => setMobileMenuOpen(false))}
             </div>
-            <div className="border-t border-slate-800 p-4">
+            <div className="border-t border-slate-100 p-4">
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-700 px-3 py-2 text-sm font-medium text-slate-200 hover:bg-slate-800"
+                className="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-rose-700 hover:bg-rose-50"
               >
                 <LogOut className="h-4 w-4" />
                 Sign out
@@ -209,7 +217,7 @@ export function DashboardLayout({
               </button>
               <div className="min-w-0">
                 <div className="flex items-center gap-2.5">
-                  <h1 className="truncate text-base font-semibold text-slate-900 sm:text-lg">
+                  <h1 className="truncate text-base font-bold tracking-tight text-slate-900 sm:text-lg">
                     {dashboardTitle}
                   </h1>
                   <span className="hidden sm:inline-flex">
@@ -234,7 +242,7 @@ export function DashboardLayout({
                   className="relative rounded-lg border border-slate-200 bg-white p-2 text-slate-600 transition-colors hover:bg-slate-50"
                 >
                   <Bell className="h-4 w-4" />
-                  <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-teal-500" />
+                  <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-indigo-500" />
                 </button>
 
                 {notificationsOpen && (
@@ -260,7 +268,7 @@ export function DashboardLayout({
                   onClick={() => setProfileMenuOpen((prev) => !prev)}
                   className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white py-1.5 pl-2 pr-3 text-left transition-colors hover:bg-slate-50"
                 >
-                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-900 text-xs font-semibold text-teal-300">
+                  <span className="nirmaan-gradient-bg flex h-7 w-7 items-center justify-center rounded-lg text-xs font-bold text-white shadow-xs">
                     {initials}
                   </span>
                   <div className="hidden min-w-0 md:block">
@@ -318,14 +326,16 @@ export function DashboardLayout({
 
         {/* Main Workspace */}
         <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-7xl">{children}</div>
+          <div key={activeSection} className="nirmaan-fade-in mx-auto max-w-7xl">
+            {children}
+          </div>
         </main>
       </div>
 
       {/* Self Profile Edit Modal (full_name & phone only; role is immutable) */}
       {profileModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-          <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-900/50 p-4">
+          <div className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-semibold text-slate-900">My Profile</h2>
               <button
@@ -418,7 +428,7 @@ export function DashboardLayout({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
+                  className="nirmaan-btn-primary inline-flex items-center gap-2 px-4 py-2 text-sm disabled:opacity-60"
                 >
                   {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
                   Save changes

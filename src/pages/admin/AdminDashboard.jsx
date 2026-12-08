@@ -432,7 +432,7 @@ export function AdminDashboard() {
                       <button
                         type="button"
                         onClick={handleCopyInviteLink}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-800"
+                        className="nirmaan-btn-primary inline-flex items-center gap-1.5 px-3 py-2 text-xs"
                       >
                         {copiedLink ? (
                           <Check className="h-3.5 w-3.5" />
@@ -532,7 +532,7 @@ export function AdminDashboard() {
                     <button
                       type="submit"
                       disabled={creatingInvite}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
+                      className="nirmaan-btn-primary inline-flex w-full items-center justify-center gap-2 px-4 py-2 text-sm disabled:opacity-60"
                     >
                       {creatingInvite ? (
                         <Loader2 className="h-4 w-4 animate-spin" />
@@ -879,7 +879,7 @@ export function AdminDashboard() {
             <button
               type="submit"
               disabled={savingSettings}
-              className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
+              className="nirmaan-btn-primary inline-flex items-center gap-2 px-5 py-2.5 text-sm disabled:opacity-60"
             >
               {savingSettings && <Loader2 className="h-4 w-4 animate-spin" />}
               Save policy

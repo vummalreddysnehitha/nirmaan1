@@ -41,7 +41,7 @@ export function ForgotPasswordPage() {
       footer={
         <Link
           to="/login"
-          className="inline-flex items-center gap-1.5 font-semibold text-indigo-700 hover:text-indigo-800"
+          className="inline-flex items-center gap-1.5 font-semibold text-violet-700 hover:text-violet-800"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Back to Sign in
@@ -95,7 +95,7 @@ export function ForgotPasswordPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-700 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+              className="nirmaan-btn-primary flex w-full items-center justify-center gap-2 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSubmitting ? (
                 <>

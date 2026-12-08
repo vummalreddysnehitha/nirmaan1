@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { ShieldX, ArrowLeft, LogOut } from 'lucide-react';
 import { BrandLogo } from '../components/common/BrandLogo';
+import { DecorativeBackdrop } from '../components/common/DecorativeBackdrop';
 import { RoleBadge } from '../components/common/StatusBadge';
 import { useAuth } from '../hooks/useAuth';
 import { getDashboardPathForRole } from '../utils/rolePermissions';
@@ -16,8 +17,9 @@ export function UnauthorizedPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4 py-12">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
+    <div className="nirmaan-topo-bg relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 py-12">
+      <DecorativeBackdrop variant="auth" />
+      <div className="nirmaan-card nirmaan-animate-enter relative z-10 w-full max-w-md p-8 text-center">
         <div className="mb-6 flex justify-center">
           <BrandLogo />
         </div>
@@ -42,7 +44,7 @@ export function UnauthorizedPage() {
           {homePath !== '/unauthorized' && (
             <Link
               to={homePath}
-              className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800"
+              className="nirmaan-btn-primary flex flex-1 items-center justify-center gap-2 px-4 py-2.5 text-sm"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               My Dashboard

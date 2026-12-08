@@ -2,21 +2,220 @@
 
 @layer base {
   :root {
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --nirmaan-cyan: #38bdf8;
+    --nirmaan-indigo: #6366f1;
+    --nirmaan-violet: #7c3aed;
+    --nirmaan-ink: #111827;
+    --nirmaan-muted: #4b5563;
+    --nirmaan-surface: #fafbfd;
   }
 
   html {
     font-family: var(--font-sans);
+    color: var(--nirmaan-ink);
   }
 
   body {
     background-color: #f8fafc;
-    color: #0f172a;
+    color: #111827;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 }
 
-/* Enterprise subtle scrollbar */
+/* Signature Nirmaan cyan-to-violet brand gradients (matching learn.nirmaan.org) */
+.nirmaan-gradient-bg {
+  background-image: linear-gradient(90deg, #38bdf8 0%, #6366f1 52%, #7c3aed 100%);
+  transition: background-image 200ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.nirmaan-gradient-bg:hover:not(:disabled) {
+  background-image: linear-gradient(90deg, #0ea5e9 0%, #4f46e5 52%, #6d28d9 100%);
+}
+
+.nirmaan-gradient-text {
+  background-image: linear-gradient(90deg, #38bdf8 0%, #6366f1 55%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.nirmaan-btn-primary {
+  background-image: linear-gradient(90deg, #38bdf8 0%, #6366f1 52%, #7c3aed 100%);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 14px -4px rgba(99, 102, 241, 0.45);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, filter 180ms ease;
+}
+
+.nirmaan-btn-primary:hover:not(:disabled) {
+  background-image: linear-gradient(90deg, #0ea5e9 0%, #4f46e5 52%, #6d28d9 100%);
+  box-shadow: 0 8px 20px -4px rgba(124, 58, 237, 0.48);
+  transform: translateY(-1px);
+}
+
+.nirmaan-btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.nirmaan-btn-outline {
+  background-color: #ffffff;
+  color: #6d28d9;
+  border: 1px solid #d1d5db;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.nirmaan-btn-outline:hover:not(:disabled) {
+  border-color: #a78bfa;
+  background-color: #faf5ff;
+  box-shadow: 0 4px 12px -6px rgba(124, 58, 237, 0.28);
+  transform: translateY(-1px);
+}
+
+/* Topographic elevation contour-line backdrop (inspired by learn.nirmaan.org) */
+.nirmaan-topo-bg {
+  background-color: var(--nirmaan-surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360' fill='none'%3E%3Cg stroke='%2394a3b8' stroke-width='0.95' stroke-opacity='0.22'%3E%3Cpath d='M-20 48 C 40 16, 98 68, 158 44 C 218 20, 272 -10, 380 48'/%3E%3Cpath d='M-20 74 C 36 44, 96 92, 160 68 C 224 44, 278 18, 380 74'/%3E%3Cpath d='M-20 102 C 34 76, 94 118, 162 96 C 230 74, 286 52, 380 102'/%3E%3Cpath d='M-20 134 C 36 112, 92 148, 164 128 C 236 108, 294 92, 380 134'/%3E%3Cpath d='M-20 174 C 42 152, 96 184, 168 166 C 240 148, 300 136, 380 174'/%3E%3Cpath d='M-20 218 C 44 198, 102 228, 174 210 C 246 192, 302 184, 380 218'/%3E%3Cpath d='M-20 264 C 48 246, 108 274, 180 256 C 252 238, 306 232, 380 264'/%3E%3Cpath d='M-20 310 C 46 292, 104 322, 176 304 C 248 286, 304 278, 380 310'/%3E%3C/g%3E%3Cg stroke='%23cbd5e1' stroke-width='0.85' stroke-opacity='0.36'%3E%3Cellipse cx='86' cy='112' rx='46' ry='30' transform='rotate(-14 86 112)'/%3E%3Cellipse cx='86' cy='112' rx='29' ry='18' transform='rotate(-14 86 112)'/%3E%3Cellipse cx='86' cy='112' rx='13' ry='8' transform='rotate(-14 86 112)'/%3E%3Cellipse cx='272' cy='248' rx='54' ry='34' transform='rotate(18 272 248)'/%3E%3Cellipse cx='272' cy='248' rx='35' ry='21' transform='rotate(18 272 248)'/%3E%3Cellipse cx='272' cy='248' rx='16' ry='9' transform='rotate(18 272 248)'/%3E%3Cpath d='M188 18 C 224 38, 250 18, 286 38 C 316 54, 306 94, 272 104 C 232 116, 172 92, 166 56 C 162 32, 172 10, 188 18 Z'/%3E%3Cpath d='M202 36 C 228 48, 248 34, 270 48 C 288 58, 282 82, 260 88 C 234 94, 194 80, 190 56 C 188 42, 194 32, 202 36 Z'/%3E%3Cpath d='M38 256 C 72 238, 122 252, 134 286 C 144 316, 108 344, 68 338 C 32 332, 12 272, 38 256 Z'/%3E%3Cpath d='M54 272 C 76 260, 108 270, 114 290 C 120 310, 96 324, 72 320 C 50 316, 40 280, 54 272 Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 360px 360px;
+  background-repeat: repeat;
+}
+
+/* Lighter contour overlay for welcome headers & empty states so copy stays ultra crisp */
+.nirmaan-topo-soft {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(135deg, rgba(240, 249, 255, 0.72) 0%, rgba(255, 255, 255, 0.92) 52%, rgba(245, 243, 255, 0.72) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360' fill='none'%3E%3Cg stroke='%2394a3b8' stroke-width='0.9' stroke-opacity='0.18'%3E%3Cpath d='M-20 56 C 40 24, 98 76, 158 52 C 218 28, 272 0, 380 56'/%3E%3Cpath d='M-20 112 C 36 86, 94 128, 162 106 C 230 84, 286 62, 380 112'/%3E%3Cpath d='M-20 184 C 42 162, 96 194, 168 176 C 240 158, 300 146, 380 184'/%3E%3Cpath d='M-20 264 C 48 246, 108 274, 180 256 C 252 238, 306 232, 380 264'/%3E%3Cellipse cx='92' cy='112' rx='44' ry='28' transform='rotate(-12 92 112)'/%3E%3Cellipse cx='92' cy='112' rx='24' ry='15' transform='rotate(-12 92 112)'/%3E%3Cellipse cx='272' cy='248' rx='50' ry='31' transform='rotate(16 272 248)'/%3E%3Cellipse cx='272' cy='248' rx='28' ry='17' transform='rotate(16 272 248)'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: auto, 340px 340px;
+  background-repeat: no-repeat, repeat;
+}
+
+/* Subtle dot-grid backdrop seen on reference auth pages */
+.nirmaan-dot-matrix {
+  background-image: radial-gradient(#cbd5e1 1.1px, transparent 1.1px);
+  background-size: 16px 16px;
+}
+
+/* Subtle contour/surface wash for Nirmaan cards */
+.nirmaan-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 1rem;
+  box-shadow: 0 8px 26px -14px rgba(15, 23, 42, 0.12);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.nirmaan-card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(129, 140, 248, 0.45);
+  box-shadow: 0 14px 30px -16px rgba(99, 102, 241, 0.24), 0 6px 14px -8px rgba(15, 23, 42, 0.08);
+}
+
+/* Subtle gradient edge accent on featured cards */
+.nirmaan-card-accent {
+  position: relative;
+  border-color: rgba(199, 210, 254, 0.75);
+}
+
+/* Micro-animations: opacity-safe page fades + GPU-friendly card motion */
+@keyframes nirmaanFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes nirmaanFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes nirmaanFloatSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(6px, -10px, 0) scale(1.03);
+    opacity: 0.92;
+  }
+}
+
+@keyframes nirmaanFloatReverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.68;
+  }
+  50% {
+    transform: translate3d(-7px, 8px, 0) scale(1.02);
+    opacity: 0.88;
+  }
+}
+
+/* Safe for page/section wrappers that contain position:fixed modals (no transform) */
+.nirmaan-fade-in {
+  animation: nirmaanFadeIn 220ms ease-out both;
+}
+
+/* For leaf cards/heroes without fixed overlays; clears transform on completion */
+.nirmaan-animate-enter {
+  animation: nirmaanFadeUp 340ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.nirmaan-stagger > * {
+  animation: nirmaanFadeUp 360ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.nirmaan-stagger > *:nth-child(1) { animation-delay: 0ms; }
+.nirmaan-stagger > *:nth-child(2) { animation-delay: 35ms; }
+.nirmaan-stagger > *:nth-child(3) { animation-delay: 70ms; }
+.nirmaan-stagger > *:nth-child(4) { animation-delay: 105ms; }
+.nirmaan-stagger > *:nth-child(5) { animation-delay: 140ms; }
+.nirmaan-stagger > *:nth-child(6) { animation-delay: 175ms; }
+.nirmaan-stagger > *:nth-child(7) { animation-delay: 210ms; }
+.nirmaan-stagger > *:nth-child(8) { animation-delay: 245ms; }
+
+.nirmaan-float-slow {
+  animation: nirmaanFloatSlow 11s ease-in-out infinite;
+}
+
+.nirmaan-float-reverse {
+  animation: nirmaanFloatReverse 14s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nirmaan-fade-in,
+  .nirmaan-animate-enter,
+  .nirmaan-stagger > *,
+  .nirmaan-float-slow,
+  .nirmaan-float-reverse {
+    animation: none !important;
+  }
+
+  .nirmaan-card,
+  .nirmaan-card-interactive,
+  .nirmaan-btn-primary,
+  .nirmaan-btn-outline,
+  .nirmaan-gradient-bg {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Subtle enterprise scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -34,4 +233,3 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
-

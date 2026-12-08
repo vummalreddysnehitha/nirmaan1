@@ -16,16 +16,16 @@ export function ConfirmDialog({
   const confirmClasses =
     variant === 'danger'
       ? 'bg-rose-600 hover:bg-rose-700 focus:ring-rose-600 text-white'
-      : 'bg-slate-900 hover:bg-slate-800 focus:ring-indigo-700 text-white';
+      : 'nirmaan-btn-primary focus:ring-indigo-500';
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-900/50 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="confirm-dialog-title"
     >
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
+      <div className="max-h-[90vh] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
             <div

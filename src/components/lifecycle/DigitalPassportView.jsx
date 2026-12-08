@@ -16,6 +16,7 @@ import {
   formatEnumLabel,
   getAssessmentResultStatus,
 } from '../common/LifecycleBadges';
+import { DecorativeBackdrop } from '../common/DecorativeBackdrop';
 import { getEducationLabel, getEmploymentStatusLabel } from '../../utils/eligibilityEngine';
 import { LifecycleVisualizer } from './LifecycleVisualizer';
 import { RecommendationPanel } from './RecommendationPanel';
@@ -97,24 +98,25 @@ export function DigitalPassportView({
   ].sort((a, b) => new Date(b.date) - new Date(a.date));
 
   return (
-    <div className="space-y-6">
+    <div className="nirmaan-fade-in space-y-6">
       {/* Digital Beneficiary Passport Header Card */}
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
-        <div className="bg-slate-900 px-6 py-5 text-white">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+      <div className="nirmaan-card overflow-hidden">
+        <div className="nirmaan-gradient-bg relative overflow-hidden px-6 py-5 text-white">
+          <DecorativeBackdrop variant="passport" />
+          <div className="relative z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div className="flex items-start gap-3.5">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-500/20 text-teal-300 ring-1 ring-teal-400/30">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/20 text-white ring-1 ring-white/30">
                 <IdCard className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-teal-300">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-white/90">
                   Digital Beneficiary Passport
                 </p>
                 <h2 className="mt-0.5 text-xl font-bold tracking-tight text-white">
                   {beneficiary.full_name}
                 </h2>
                 <div className="mt-1.5 flex flex-wrap items-center gap-2">
-                  <span className="rounded-md bg-slate-800 px-2.5 py-0.5 font-mono text-xs font-semibold text-teal-300 ring-1 ring-slate-700">
+                  <span className="rounded-md bg-white/20 px-2.5 py-0.5 font-mono text-xs font-semibold text-white ring-1 ring-white/30">
                     {beneficiary.nirmaan_id}
                   </span>
                   <LifecycleStatusBadge status={beneficiary.verification_status} />
@@ -127,7 +129,7 @@ export function DigitalPassportView({
               <button
                 type="button"
                 onClick={onEditBeneficiary}
-                className="inline-flex items-center gap-1.5 self-start rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-700"
+                className="inline-flex items-center gap-1.5 self-start rounded-lg border border-white/30 bg-white/15 px-3.5 py-2 text-xs font-semibold text-white backdrop-blur-xs hover:bg-white/25"
               >
                 <Edit3 className="h-3.5 w-3.5" />
                 Edit Profile

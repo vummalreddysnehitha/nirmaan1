@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { DashboardLayout } from '../../components/layout/DashboardLayout';
 import { AlertBanner } from '../../components/common/AlertBanner';
+import { DecorativeBackdrop } from '../../components/common/DecorativeBackdrop';
 import { EmptyState } from '../../components/common/EmptyState';
 import { ProgramCategoryBadge, formatEnumLabel } from '../../components/common/LifecycleBadges';
 import { TableSkeleton } from '../../components/common/TableSkeleton';
@@ -160,15 +161,18 @@ export function AnalyticsDashboard() {
       )}
 
       {/* Top Controls Bar */}
-      <div className="mb-6 flex flex-col justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:flex-row sm:items-center">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-indigo-700">
-            {isExecutive ? 'Executive Strategic Lens' : 'Data Analyst Lens'}
-          </p>
-          <p className="mt-0.5 text-sm font-semibold text-slate-900">
-            Welcome, {profile?.full_name}
-          </p>
-        </div>
+      <div className="nirmaan-card nirmaan-topo-soft nirmaan-card-accent relative mb-6 overflow-hidden p-4 sm:p-5">
+        <div className="nirmaan-gradient-bg absolute inset-x-0 top-0 z-10 h-1" />
+        <DecorativeBackdrop variant="banner" />
+        <div className="relative z-10 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <div>
+            <p className="nirmaan-gradient-text text-xs font-bold uppercase tracking-wider">
+              {isExecutive ? 'Executive Strategic Lens' : 'Data Analyst Lens'}
+            </p>
+            <p className="mt-0.5 text-base font-bold text-slate-900">
+              Welcome, {profile?.full_name}
+            </p>
+          </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
           <select
@@ -188,7 +192,7 @@ export function AnalyticsDashboard() {
             type="button"
             onClick={loadAnalytics}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white/95 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
             Refresh
@@ -201,28 +205,29 @@ export function AnalyticsDashboard() {
               onClick={() =>
                 downloadAggregatedCsv('nirmaan-program-participation.csv', filteredPrograms)
               }
-              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-50"
+              className="nirmaan-btn-primary inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs disabled:opacity-50"
             >
               <Download className="h-3.5 w-3.5" />
               Export Aggregated CSV
             </button>
           ) : (
-            <span className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] font-medium text-slate-600">
+            <span className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white/90 px-2.5 py-1.5 text-[11px] font-medium text-slate-600">
               <Lock className="h-3 w-3" />
               Aggregated Read-Only
             </span>
           )}
+          </div>
         </div>
       </div>
 
       {loading ? (
         <TableSkeleton rows={6} cols={4} />
       ) : (
-        <div className="space-y-6">
+        <div className="nirmaan-fade-in space-y-6">
           {/* KPI Summary Strip */}
           {activeSection === 'overview' && (
             <>
-              <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              <div className="nirmaan-stagger grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 {[
                   {
                     label: 'Total Beneficiaries',
@@ -249,7 +254,7 @@ export function AnalyticsDashboard() {
                 ].map((kpi) => (
                   <div
                     key={kpi.label}
-                    className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs"
+                    className="nirmaan-card nirmaan-card-interactive p-5"
                   >
                     <p className="text-xs font-medium text-slate-500">{kpi.label}</p>
                     <p className="mt-2 text-2xl font-bold text-slate-900">{kpi.value}</p>
@@ -285,19 +290,19 @@ export function AnalyticsDashboard() {
                           <Bar
                             dataKey="active_enrollments"
                             name="Active"
-                            fill="#4338ca"
+                            fill="#38bdf8"
                             radius={[4, 4, 0, 0]}
                           />
                           <Bar
                             dataKey="completed_enrollments"
                             name="Completed"
-                            fill="#0d9488"
+                            fill="#7c3aed"
                             radius={[4, 4, 0, 0]}
                           />
                           <Bar
                             dataKey="dropped_out_enrollments"
                             name="Dropped Out"
-                            fill="#e11d48"
+                            fill="#f43f5e"
                             radius={[4, 4, 0, 0]}
                           />
                         </BarChart>
@@ -454,10 +459,10 @@ export function AnalyticsDashboard() {
                         <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                         <Tooltip />
                         <Legend wrapperStyle={{ fontSize: '12px' }} />
-                        <Bar dataKey="pending_referrals" name="Pending" fill="#d97706" />
-                        <Bar dataKey="approved_referrals" name="Approved" fill="#0d9488" />
-                        <Bar dataKey="converted_enrollments" name="Enrolled" fill="#1e293b" />
-                        <Bar dataKey="rejected_referrals" name="Rejected" fill="#e11d48" />
+                        <Bar dataKey="pending_referrals" name="Pending" fill="#f59e0b" />
+                        <Bar dataKey="approved_referrals" name="Approved" fill="#38bdf8" />
+                        <Bar dataKey="converted_enrollments" name="Enrolled" fill="#7c3aed" />
+                        <Bar dataKey="rejected_referrals" name="Rejected" fill="#f43f5e" />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>

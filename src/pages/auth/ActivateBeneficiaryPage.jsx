@@ -105,7 +105,7 @@ export function ActivateBeneficiaryPage() {
         <div className="space-y-2">
           <p>
             Already activated?{' '}
-            <Link to="/login" className="font-semibold text-indigo-700 hover:text-indigo-800">
+            <Link to="/login" className="font-semibold text-violet-700 hover:text-violet-800">
               Sign in
             </Link>
           </p>
@@ -132,7 +132,7 @@ export function ActivateBeneficiaryPage() {
           </AlertBanner>
           <Link
             to="/login"
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800"
+            className="nirmaan-btn-primary flex w-full items-center justify-center gap-2 px-4 py-2.5 text-sm"
           >
             <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
             Continue to Sign in
@@ -146,7 +146,7 @@ export function ActivateBeneficiaryPage() {
           </AlertBanner>
           <Link
             to="/login"
-            className="flex w-full items-center justify-center rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800"
+            className="nirmaan-btn-primary flex w-full items-center justify-center px-4 py-2.5 text-sm"
           >
             Back to Sign in
           </Link>
@@ -277,7 +277,7 @@ export function ActivateBeneficiaryPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+              className="nirmaan-btn-primary mt-2 flex w-full items-center justify-center gap-2 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSubmitting ? (
                 <>

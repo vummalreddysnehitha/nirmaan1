@@ -12,14 +12,14 @@ const VARIANT_STYLES = {
     iconColor: 'text-emerald-600',
   },
   warning: {
-    container: 'border-amber-200 bg-amber-50 text-amber-900',
+    container: 'border-amber-200 bg-[#FEF9E7] text-amber-900',
     icon: AlertTriangle,
     iconColor: 'text-amber-600',
   },
   info: {
-    container: 'border-indigo-200 bg-indigo-50 text-indigo-950',
+    container: 'border-indigo-200/80 bg-gradient-to-r from-sky-50/70 to-indigo-50/70 text-slate-900',
     icon: Info,
-    iconColor: 'text-indigo-700',
+    iconColor: 'text-indigo-600',
   },
 };
 
